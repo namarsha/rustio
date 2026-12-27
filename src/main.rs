@@ -1,6 +1,7 @@
 use std::env;
 use std::fs;
 use std::process;
+use std::error::Error;
 
 fn main() {
     // Parse arguments
@@ -15,14 +16,19 @@ fn main() {
     println!("Searching for {}", config.query);
     println!("In file {}", config.file_path);
 
-    run(config);
+    if let Err(e) = run(config){
+        println!("Application error: {e}");
+        process::exit(1);
+    }
 
     // Read Files
 
-    fn run(config: Config) {
-        let contents = fs::read_to_string(config.file_path).expect("should be able to read a file");
+    fn run(config: Config) -> Result<(), Box<dyn Error>> {
+        let contents = fs::read_to_string(config.file_path)?;
 
         println!("With text:\n {}", contents);
+
+        Ok(())
     }
 }
 
