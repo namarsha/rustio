@@ -12,15 +12,18 @@ fn main() {
         process::exit(1);
     });
 
-    println!("Running program at {}", &args[0]);
     println!("Searching for {}", config.query);
-    println!("Searching for {}", config.file_path);
+    println!("In file {}", config.file_path);
+
+    run(config);
 
     // Read Files
 
-    let contents = fs::read_to_string(config.file_path).expect("should be able to read a file");
+    fn run(config: Config) {
+        let contents = fs::read_to_string(config.file_path).expect("should be able to read a file");
 
-    println!("from file: {}", contents);
+        println!("With text:\n {}", contents);
+    }
 }
 
 struct Config {
